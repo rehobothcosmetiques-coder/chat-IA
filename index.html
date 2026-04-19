@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini ChatGPT 🤖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+        }
+
+        .header {
+            padding: 15px;
+            text-align: center;
+            background: #1e293b;
+            font-size: 20px;
+        }
+
+        .chat {
+            height: 80vh;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .msg {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 70%;
+        }
+
+        .user {
+            background: #38bdf8;
+            color: black;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bot {
+            background: #334155;
+        }
+
+        .input-box {
+            display: flex;
+            padding: 10px;
+            background: #1e293b;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px;
+            background: cyan;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">🤖 Mini ChatGPT</div>
+
+<div class="chat" id="chat"></div>
+
+<div class="input-box">
+    <input type="text" id="input" placeholder="Écris un message...">
+    <button onclick="send()">Envoyer</button>
+</div>
+
+<script>
+function addMsg(text, className){
+    let div = document.createElement("div");
+    div.className = "msg " + className;
+    div.innerText = text;
+    document.getElementById("chat").appendChild(div);
+    document.getElementById("chat").scrollTop = 999999;
+}
+
+function botReply(msg){
+    msg = msg.toLowerCase();
+
+    if(msg.includes("bonjour")){
+        return "Salut 👋 comment puis-je t'aider ?";
+    }
+    if(msg.includes("anime")){
+        return "J’adore Naruto, One Piece et Jujutsu Kaisen 🔥";
+    }
+    if(msg.includes("nom")){
+        return "Je suis ton mini assistant 🤖";
+    }
+    if(msg.includes("qui es tu")){
+        return "Je suis une version simple de ChatGPT 😄";
+    }
+
+    return "Je ne comprends pas encore ça 🤔";
+}
+
+function send(){
+    let input = document.getElementById("input");
+    let text = input.value;
+
+    if(text === "") return;
+
+    addMsg(text, "user");
+
+    setTimeout(() => {
+        addMsg(botReply(text), "bot");
+    }, 500);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
